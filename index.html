@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cv06</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<ion-app>
+
+  <ion-header>
+    <ion-toolbar>
+      <ion-title id="lang01">CNB Converter</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+
+    <ion-card>
+      <canvas id="rateChart"></canvas>
+    </ion-card>
+
+    <ion-card>
+
+        <ion-item>
+          <ion-icon color="primary" name="globe-outline" slot="start"></ion-icon>
+          <ion-label position="stacked" id="lang02">Language</ion-label>
+          <ion-select id="langSelect" value="en" interface="action-sheet">
+            <ion-select-option value="en">English</ion-select-option>
+            <ion-select-option value="cs">Česky</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon color="primary" name="calendar-outline" slot="start"></ion-icon>
+          <ion-label id="lang03">Conversion Date</ion-label>
+          <ion-datetime-button datetime="date"></ion-datetime-button>
+          <ion-modal keep-contents-mounted="true">
+            <ion-datetime id="date" presentation="date"></ion-datetime>
+          </ion-modal>
+        </ion-item>
+
+    </ion-card>
+
+    <ion-card>
+
+        <ion-item>
+          <ion-icon color="primary" name="cash-outline" slot="start"></ion-icon>
+          <ion-input
+            id="czkInput"
+            label="Czech Crowns (CZK)"
+            label-placement="stacked"
+            type="number"
+            placeholder="0.00"
+            inputmode="decimal"
+            min="0"
+          ></ion-input>
+        </ion-item>
+
+
+      <div style="display:flex; justify-content:center">
+        <ion-button id="swapBtn" size="small">
+          <ion-icon name="swap-vertical-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+
+        <ion-item>
+          <ion-icon color="primary" name="wallet-outline" slot="start"></ion-icon>
+          <ion-input
+            id="targetInput"
+            label="EUR"
+            label-placement="stacked"
+            type="number"
+            placeholder="0.00"
+            inputmode="decimal"
+            min="0"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon color="primary" name="bar-chart-outline" slot="start"></ion-icon>
+          <ion-label id="lang04" position="stacked">Select Target Currency</ion-label>
+          <ion-select id="currencySelect" value="USD" interface="action-sheet">
+          </ion-select>
+        </ion-item>
+
+    </ion-card>
+
+  </ion-content>
+
+</ion-app>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

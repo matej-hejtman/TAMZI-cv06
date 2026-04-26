@@ -1,0 +1,242 @@
+:root {
+  --gold:        #daaa0a;
+  --gold-light:  #f0c93a;
+  --gold-dim:    #a07d06;
+  --gold-glow:   #daa90a9b;
+  --gold-subtle: #86690b56;
+
+  --bg-deep:     #0d0d0d;
+  --bg-card:     #141414;
+  --bg-item:     #181818;
+  --bg-hover:    #1e1e1e;
+
+  --text-primary:   #f0e9d2;
+  --text-muted:     #7a7060;
+  --border:         rgba(218, 170, 10, 0.15);
+  --border-strong:  rgba(218, 170, 10, 0.35);
+
+  --radius-card: 16px;
+  --radius-item: 10px;
+
+  --ion-color-primary:          var(--gold);
+  --ion-color-primary-contrast: var(--bg-card);
+  --ion-color-primary-shade:    var(--gold-dim);
+  --ion-color-primary-tint:     var(--gold-light);
+  --ion-color-secondary:        var(--bg-deep);
+
+  --ion-background-color:       var(--bg-deep);
+  --ion-text-color:             var(--text-primary);
+  --button-color-focused:         var(--gold)
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-deep);
+}
+
+ion-header {
+  position: relative;
+}
+
+ion-toolbar {
+  --background: var(--bg-deep);
+  --border-width: 0 !important;
+  --padding-top: 16px;
+  --padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+ion-title {
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  padding-inline: 20px;
+}
+
+ion-content {
+  --background: var(--bg-deep);
+  --padding-top: 20px;
+  --padding-bottom: 40px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-card {
+  --background: var(--bg-card);
+  margin: 0 0 16px 0;
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+ion-card:nth-child(1) { animation-delay: 0.05s; }
+ion-card:nth-child(2) { animation-delay: 0.12s; }
+ion-card:nth-child(3) { animation-delay: 0.19s; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+ion-card::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold-dim) 30%,
+    var(--gold) 50%,
+    var(--gold-dim) 70%,
+    transparent 100%
+  );
+  opacity: 0.6;
+}
+
+canvas {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+
+ion-item {
+  --background: transparent;
+  --background-focused: var(--bg-hover);
+  --background-hover: var(--bg-hover);
+  --color: var(--text-primary);
+  --border-color: var(--border);
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 62px;
+  --ripple-color: var(--gold-glow);
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+ion-item:not(:last-child) {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+
+ion-label {
+  --color: var(--text-muted) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+ion-input {
+  --color: var(--gold-light);
+  --placeholder-color: var(--text-muted);
+  --highlight-color-focused: var(--gold);
+  --padding-top: 8px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+ion-select {
+  --color: var(--gold);
+  --placeholder-color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+ion-select::part(icon) {
+  color: var(--gold-dim);
+  opacity: 1;
+}
+
+ion-icon {
+  font-size: 1.25rem;
+  color: var(--gold-dim) !important;
+  opacity: 0.85;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+ion-item:hover ion-icon {
+  color: var(--gold) !important;
+  opacity: 1;
+}
+
+#swapBtn {
+  --background: transparent;
+  --background-hover: var(--gold-subtle);
+  --background-activated: var(--gold-glow);
+  --border-radius: 50%;
+  --color: var(--gold);
+  --box-shadow: none;
+  width: 40px;
+  height: 40px;
+  margin: 8px auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+}
+
+#swapBtn:hover {
+  transform: rotate(180deg) scale(1.1);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+#swapBtn ion-icon {
+  font-size: 1.1rem;
+  color: var(--gold) !important;
+  opacity: 1;
+}
+
+ion-datetime-button::part(native) {
+  background: var(--gold-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+ion-datetime-button::part(native):hover {
+  background: var(--gold-glow);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+ion-modal {
+  --background: var(--bg-card);
+  --border-radius: var(--radius-card);
+}
+
+ion-datetime {
+  --background: var(--bg-card);
+  --background-rgb: 20, 20, 20;
+  --calendar-item-indicator-color: var(--gold);
+  --color: var(--text-primary);
+  border-radius: var(--radius-card);
+}
+
+ion-action-sheet {
+  --background: var(--bg-card);
+  --color: var(--text-primary);
+  --button-color: var(--gold);
+  --button-background-selected: var(--gold-subtle);
+}
+
+.sc-ion-action-sheet-md-h {
+  --background: var(--ion-overlay-background-color, var(--gold));
+  --button-background: transparent;
+  --button-color: var(--ion-color-step-850, var(--ion-text-color-step-150, var(--bg-deep)));
+}
+
+.sc-ion-action-sheet-ios-h {
+  --background: var(--ion-overlay-background-color, var(--ion-color-step-100, var(--ion-background-color-step-100, var(--bg-hover))));
+  --button-background: linear-gradient(0deg, rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.08), rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.08) 50%, transparent 50%) bottom/100% 1px no-repeat transparent;
+  --button-color: var(--ion-color-primary);
+  text-align: center;
+}
